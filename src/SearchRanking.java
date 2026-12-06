@@ -1,4 +1,7 @@
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.StringJoiner;
 
 public class SearchRanking {
     //Gustavo - Parte 3: constantes do procedimento (Seção 3 do enunciado)
@@ -117,5 +120,107 @@ public class SearchRanking {
             if (i < v.getDim()) sb.append("; ");
         }
         return sb.append(")").toString();
+    }
+
+    //Arthur - Parte 4: exibição das iterações e do estado final.
+    private static final Locale PORTUGUES_BRASIL = Locale.forLanguageTag("pt-BR");
+
+    public static void printIterations(List<Vector> its) {
+        if (its.isEmpty()) {
+            throw new IllegalArgumentException("A lista deve conter o vetor inicial a0.");
+        }
+
+        int k = 0;
+        for (Vector vetor : its) {
+            StringJoiner entradas = new StringJoiner("; ", "(", ")");
+            for (int i = 1; i <= vetor.getDim(); i++) {
+                entradas.add(String.format(PORTUGUES_BRASIL, "%.5f", vetor.get(i)));
+            }
+            System.out.println("a" + k + " = " + entradas);
+            k++;
+        }
+
+        int iteracoes = its.size() - 1;
+        boolean convergiu = iteracoes > 0
+                && LinearAlgebra.maxDifference(its.get(iteracoes), its.get(iteracoes - 1)) < TOL;
+        String tolerancia = Double.toString(TOL).replace(".0E", "e").replace('E', 'e');
+
+        String estado = convergiu ? "Convergiu em " : "Não convergiu em ";
+        String unidade = iteracoes == 1 ? " iteração" : " iterações";
+        System.out.println(estado + iteracoes + unidade + " (tol = " + tolerancia + ")");
+    }
+
+    //Arthur - Parte 4: ordenação dos sites, empates e irrelevantes.
+    public static void printRanking(Vector pesos) {
+        List<Integer> relevantes = new ArrayList<>();
+        List<Integer> irrelevantes = new ArrayList<>();
+        for (int site = 1; site <= pesos.getDim(); site++) {
+            if (pesos.get(site) < LIMIAR) {
+                irrelevantes.add(site);
+            } else {
+                relevantes.add(site);
+            }
+        }
+        relevantes.sort((primeiro, segundo) -> Double.compare(pesos.get(segundo), pesos.get(primeiro)));
+
+        System.out.println("\nOrdem decrescente de autoridade:");
+        if (relevantes.isEmpty()) {
+            System.out.println("  Nenhum site relevante.");
+        }
+        int inicio = 0;
+        while (inicio < relevantes.size()) {
+            double pesoGrupo = pesos.get(relevantes.get(inicio));
+            int fim = inicio + 1;
+            // Compara com o maior peso do grupo para não encadear diferenças pequenas.
+            while (fim < relevantes.size() && pesoGrupo - pesos.get(relevantes.get(fim)) < TOL_EMPATE) {
+                fim++;
+            }
+
+            List<Integer> grupo = relevantes.subList(inicio, fim);
+            String descricao = grupo.size() == 1 ? "site " + grupo.get(0)
+                    : "sites " + listarSites(grupo) + " (empate)";
+            System.out.printf(PORTUGUES_BRASIL, "  %dº %s (%.5f)%n", inicio + 1, descricao, pesoGrupo);
+            inicio = fim;
+        }
+
+        String listaIrrelevantes = "nenhum";
+        if (!irrelevantes.isEmpty()) {
+            String rotulo = irrelevantes.size() == 1 ? "site " : "sites ";
+            listaIrrelevantes = rotulo + listarSites(irrelevantes);
+        }
+        System.out.println("Irrelevantes para a busca: " + listaIrrelevantes);
+    }
+
+    //Arthur - Parte 4: formatação dos números de site em português.
+    private static String listarSites(List<Integer> sites) {
+        StringBuilder lista = new StringBuilder();
+        for (int i = 0; i < sites.size(); i++) {
+            if (i > 0) {
+                lista.append(i == sites.size() - 1 ? " e " : ", ");
+            }
+            lista.append(sites.get(i));
+        }
+        return lista.toString();
+    }
+
+    //Arthur - Teste da Parte 4 com a matriz do Exemplo 3 da Seção 9.3.
+    public static void arthurTeste() {
+        double[][] exemplo = {
+                {0, 1, 0, 0, 1, 0, 0, 1, 0, 0},
+                {0, 0, 0, 0, 1, 0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 1, 0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0, 1, 1, 0, 0, 0},
+                {0, 0, 0, 0, 0, 0, 0, 1, 0, 0},
+                {0, 1, 1, 1, 1, 0, 0, 1, 0, 1},
+                {0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+                {0, 0, 0, 0, 1, 0, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0, 1, 0, 0, 0, 0},
+                {0, 0, 0, 0, 0, 1, 0, 0, 0, 0}
+        };
+        System.out.println("Exemplo 3: esperado 5 > 8 > 2 > 10 > 3 = 4, com 14 iterações.");
+        System.out.println("Irrelevantes esperados: sites 1, 6, 7 e 9.");
+        List<Vector> its = authorityIterations(new Matrix(10, 10, exemplo));
+        printIterations(its);
+        printRanking(its.get(its.size() - 1));
     }
 }
