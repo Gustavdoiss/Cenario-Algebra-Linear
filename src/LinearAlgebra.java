@@ -1,3 +1,6 @@
+import java.util.List;
+import java.util.ArrayList;
+
 public class LinearAlgebra {
     //Alisson
     public static Matrix transpose(Matrix a) {
@@ -386,5 +389,83 @@ public class LinearAlgebra {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
+    }
+
+    //Gustavo - Parte 3: método das potências
+    // Normaliza v0 e repete v <- normalize(m·v) até a maior diferença entre duas
+    // iterações seguidas ficar abaixo de tol, ou até completar maxIter iterações.
+    // Devolve TODAS as iterações: índice 0 = v0 normalizado, índice k = v_k.
+    public static List<Vector> powerMethod(Matrix m, Vector v0, double tol, int maxIter) {
+        if (m.getRows() != m.getCols()) {
+            throw new IllegalArgumentException("O método das potências exige uma matriz quadrada.");
+        }
+        if (m.getCols() != v0.getDim()) {
+            throw new IllegalArgumentException("A dimensão do vetor inicial deve ser igual à ordem da matriz.");
+        }
+        if (tol <= 0 || maxIter < 1) {
+            throw new IllegalArgumentException("A tolerância deve ser positiva e o limite de iterações, pelo menos 1.");
+        }
+
+        List<Vector> iteracoes = new ArrayList<>();
+        Vector v = normalize(v0);
+        iteracoes.add(v);
+
+        for (int k = 1; k <= maxIter; k++) {
+            Vector novo = normalize(dot(m, v));
+            iteracoes.add(novo);
+            if (maxDifference(novo, v) < tol) {
+                break; // estabilizou
+            }
+            v = novo;
+        }
+        return iteracoes;
+    }
+
+    // ===================================================================
+    // TODO: provisório, substituir pelas partes 1 e 2.
+    // Estes métodos existem só para a parte 3 compilar e ser testada antes
+    // das partes 1 e 2 entrarem na master. Ao fazer o merge com elas,
+    // APAGAR este bloco inteiro e manter a versão dos colegas.
+    // ===================================================================
+
+    // TODO: provisório, substituir pela parte 1
+    public static double norm(Vector v) {
+        double soma = 0;
+        for (int i = 1; i <= v.getDim(); i++) soma += v.get(i) * v.get(i);
+        return Math.sqrt(soma);
+    }
+
+    // TODO: provisório, substituir pela parte 1
+    public static Vector normalize(Vector v) {
+        double n = norm(v);
+        if (n < 1e-10) throw new IllegalArgumentException("Não é possível normalizar o vetor nulo.");
+        return times(1.0 / n, v);
+    }
+
+    // TODO: provisório, substituir pela parte 1
+    public static double maxDifference(Vector a, Vector b) {
+        if (a.getDim() != b.getDim()) throw new IllegalArgumentException("Os vetores devem ter a mesma dimensão.");
+        double max = 0;
+        for (int i = 1; i <= a.getDim(); i++) max = Math.max(max, Math.abs(a.get(i) - b.get(i)));
+        return max;
+    }
+
+    // TODO: provisório, substituir pela parte 2
+    public static Vector dot(Matrix a, Vector v) {
+        if (a.getCols() != v.getDim()) throw new IllegalArgumentException("Colunas da matriz diferentes da dimensão do vetor.");
+        double[] res = new double[a.getRows()];
+        for (int i = 1; i <= a.getRows(); i++) {
+            for (int j = 1; j <= a.getCols(); j++) res[i - 1] += a.get(i, j) * v.get(j);
+        }
+        return new Vector(res, a.getRows());
+    }
+
+    // TODO: provisório, substituir pela parte 2
+    public static Vector colSums(Matrix a) {
+        double[] res = new double[a.getCols()];
+        for (int j = 1; j <= a.getCols(); j++) {
+            for (int i = 1; i <= a.getRows(); i++) res[j - 1] += a.get(i, j);
+        }
+        return new Vector(res, a.getCols());
     }
 }
