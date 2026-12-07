@@ -1,10 +1,11 @@
 import * as Testador from "./testador.js";
 import * as Passos from "./passos.js";
+import * as Apresentacao from "./apresentacao.js";
 import { prepararImagens } from "./imagens.js";
 import { $, debounce } from "./util.js";
 
-const PAGINAS = { testador: Testador, passos: Passos };
-const TITULOS = { testador: "Testador", passos: "Como funciona" };
+const PAGINAS = { testador: Testador, passos: Passos, apresentacao: Apresentacao };
+const TITULOS = { testador: "Testador", passos: "Como funciona", apresentacao: "Apresentação" };
 
 function irPara(chamarMostrar = true) {
   const nome = PAGINAS[location.hash.slice(1)] ? location.hash.slice(1) : "testador";
@@ -18,6 +19,7 @@ function irPara(chamarMostrar = true) {
 
 async function iniciar() {
   irPara(false);
+  Apresentacao.iniciar();
   prepararImagens();
   try {
     await Promise.all([Testador.iniciar(), Passos.iniciar()]);

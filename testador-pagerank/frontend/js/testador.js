@@ -28,6 +28,13 @@ export async function iniciar() {
 
 export function mostrar() {}
 
+export async function abrirExemplo(id) {
+  if (!estado.exemplos.length) return;
+  carregarExemplo(id);
+  await calcular();
+  window.scrollTo({ top: 0 });
+}
+
 export function redimensionar() {}
 
 function montarExemplos() {

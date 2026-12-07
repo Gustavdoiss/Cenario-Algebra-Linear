@@ -388,3 +388,56 @@ details.extra .conta { margin-top: 8px; overflow-x: auto; }
 .editor table.compacto { border-spacing: 1px; }
 .editor table.compacto .celula { width: 19px; height: 21px; font-size: 11px; }
 .editor table.compacto th { min-width: 19px; font-size: 10px; }
+
+.indice-partes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.indice {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.indice:hover { border-color: var(--ink2); }
+.indice b { font-size: 18px; }
+.indice span { font-size: 12px; color: var(--ink2); }
+.fala { scroll-margin-top: 16px; }
+.fala-topo { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.fala-topo h3 { margin: 0; }
+.fala-topo .numero {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--acc);
+  border-radius: 50%;
+}
+.fala-texto { margin-top: 12px; padding: 4px 16px; border-left: 3px solid var(--acc); }
+.fala-texto p { margin: 10px 0; color: var(--ink); font-size: 16px; line-height: 1.65; max-width: 80ch; }
+.fala-texto .secao {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.acao { color: var(--k-kw); font-weight: 600; font-size: 14px; }
+.fala-rodape { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.fala-rodape .chips { align-items: center; }
+.cronometro { min-width: 48px; font: 600 16px ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; text-align: center; }
+.cronometro.passou { color: var(--dan); }
+ol.perguntas, ol.cola { margin: 8px 0 0; padding-left: 20px; color: var(--ink); }
+ol.perguntas li, ol.cola li { margin-bottom: 8px; }
+ol.perguntas li { color: var(--ink2); }
+ol.perguntas b { color: var(--ink); }
+@media print {
+  header, footer, .indice-partes, .fala-rodape .chips, .imagem { display: none !important; }
+  details.extra { display: block; }
+  .fala { break-inside: avoid; }
+}

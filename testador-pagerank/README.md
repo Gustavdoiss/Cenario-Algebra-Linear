@@ -17,11 +17,13 @@ testador-pagerank/
     ├── css/style.css
     ├── img/                     ← imagens da apresentação (veja img/LEIAME.md)
     └── js/
-        ├── app.js               ← troca de abas (#testador / #passos)
+        ├── app.js               ← troca de abas (#testador / #passos / #apresentacao)
         ├── api.js               ← fetch para a API
         ├── testador.js          ← aba Testador
         ├── grafo.js             ← grafo dos sites em SVG
         ├── passos.js            ← aba Como funciona (código Java de cada parte)
+        ├── apresentacao.js      ← aba Apresentação (fala de cada integrante)
+        ├── apresentacao-dados.js ← textos das falas, perguntas e colas
         └── imagens.js, util.js
 ```
 
@@ -51,6 +53,13 @@ Testes: `mvn test`.
 **Como funciona**
 - Uma etapa por parte do trabalho, com explicação e o código Java lido direto do back-end.
 - Espaços reservados para as imagens da apresentação (veja `frontend/img/LEIAME.md`).
+
+**Apresentação**
+- Um cartão por parte, na ordem 1 → 5, seguindo a seção 8 do `AGENTS.md`: foco, ponto alto, a fala (250 a 300 palavras) com as ações na tela entre colchetes, a contagem de palavras e o tempo estimado.
+- Cronômetro de 2 minutos (fica vermelho depois disso) e um botão que abre a demonstração da parte no testador.
+- As 3 perguntas prováveis do professor com respostas curtas e a versão em tópicos para usar como cola.
+- Para trocar um nome ou ajustar uma fala, edite `frontend/js/apresentacao-dados.js`. A parte 5 está com `[nome]` para ser preenchido.
+- Ao imprimir a página (Ctrl+P), as falas saem sem os botões e com as perguntas e a cola abertas.
 
 ## API REST
 

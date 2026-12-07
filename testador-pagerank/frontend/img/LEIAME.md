@@ -12,7 +12,8 @@ Salve as imagens nesta pasta com exatamente estes nomes. Enquanto um arquivo nã
 | `metodo-potencias.png` | Etapa 5 | Fórmula (7) do livro / método das potências |
 | `ranking-exemplo3.png` | Etapa 6 | Tabela ou ranking do Exemplo 3 no livro |
 | `terminal.png` | Etapa 7 | Print do programa rodando no terminal |
+| `parte-1.png` … `parte-5.png` | Apresentação, cartão de cada parte | Slide ou foto do integrante daquela parte |
 
-Formatos aceitos pelo navegador: `.png`. Para usar outro formato (`.jpg`, `.svg`), troque a extensão em `frontend/index.html` (capa e grupo) ou em `frontend/js/passos.js` (etapas).
+Formatos aceitos pelo navegador: `.png`. Para usar outro formato (`.jpg`, `.svg`), troque a extensão em `frontend/index.html` (capa e grupo) em `frontend/js/passos.js` (etapas) ou em `frontend/js/apresentacao.js` (partes).
 
 Depois de adicionar ou trocar uma imagem, rode `mvn compile` (ou reinicie o `mvn spring-boot:run`) para o Spring copiar os arquivos.
