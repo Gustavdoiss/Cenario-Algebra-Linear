@@ -6,18 +6,14 @@ import java.util.Scanner;
 import java.util.StringJoiner;
 
 public class SearchRanking {
-    //Gustavo - Parte 3: constantes do procedimento (Seção 3 do enunciado)
-    public static final double TOL = 1e-6;        // critério de parada
-    public static final int MAX_ITER = 100;       // limite de segurança do laço
-    public static final double LIMIAR = 1e-3;     // peso abaixo disso = site irrelevante
-    public static final double TOL_EMPATE = 1e-6; // diferença abaixo disso = empate
+    public static final double TOL = 1e-6;
+    public static final int MAX_ITER = 100;
+    public static final double LIMIAR = 1e-3;
+    public static final double TOL_EMPATE = 1e-6;
 
-    //Gustavo - Parte 3: núcleo do procedimento (fórmula 7 da Seção 9.3)
-    // a_k = (AᵀA)·a_(k-1) / ‖(AᵀA)·a_(k-1)‖, começando em a0 = somas das colunas de A.
-    // Devolve todas as iterações a0, a1, ..., a_k (a última é o vetor de pesos).
     public static List<Vector> authorityIterations(Matrix a) {
-        Matrix m = LinearAlgebra.dot(LinearAlgebra.transpose(a), a); // M = AᵀA, calculada uma vez só
-        Vector a0 = LinearAlgebra.colSums(a);                        // vetor autoridade inicial
+        Matrix m = LinearAlgebra.dot(LinearAlgebra.transpose(a), a);
+        Vector a0 = LinearAlgebra.colSums(a);
 
         if (LinearAlgebra.norm(a0) < 1e-10) {
             throw new IllegalArgumentException("Nenhum site é referido (todas as colunas da matriz são nulas): não há vetor autoridade para normalizar.");
@@ -26,7 +22,6 @@ public class SearchRanking {
         return LinearAlgebra.powerMethod(m, a0, TOL, MAX_ITER);
     }
 
-    //Gustavo - testes da parte 3 (valores da Seção 6 do AGENTS.md / Seção 8 do enunciado)
     public static void gustavoTeste() {
         System.out.println("============== TESTES DA PARTE 3 (MÉTODO DAS POTÊNCIAS) ==============");
 
@@ -85,7 +80,6 @@ public class SearchRanking {
         }
     }
 
-    // Roda authorityIterations e compara a1, o vetor final e o número de iterações com o esperado.
     private static void testarCaso(Matrix a, double[] a1Esperado, double[] finalEsperado, int iterEsperadas) {
         List<Vector> its = authorityIterations(a);
         Vector fim = its.get(its.size() - 1);
@@ -103,7 +97,6 @@ public class SearchRanking {
                 + (Math.abs(iteracoes - iterEsperadas) <= 1 ? "  OK" : "  FALHOU"));
     }
 
-    // Compara com 5 casas decimais (a precisão dos valores da tabela).
     private static void conferir(Vector obtido, double[] esperado) {
         for (int i = 1; i <= obtido.getDim(); i++) {
             if (Math.abs(obtido.get(i) - esperado[i - 1]) > 1e-5) {
@@ -114,7 +107,6 @@ public class SearchRanking {
         System.out.println("OK");
     }
 
-    // Formato só para os testes; a saída oficial é da parte 4 (printIterations).
     private static String formatarTeste(Vector v) {
         StringBuilder sb = new StringBuilder("(");
         for (int i = 1; i <= v.getDim(); i++) {
@@ -124,7 +116,6 @@ public class SearchRanking {
         return sb.append(")").toString();
     }
 
-    //Arthur - Parte 4: exibição das iterações e do estado final.
     private static final Locale PORTUGUES_BRASIL = Locale.forLanguageTag("pt-BR");
 
     public static void printIterations(List<Vector> its) {
@@ -152,7 +143,6 @@ public class SearchRanking {
         System.out.println(estado + iteracoes + unidade + " (tol = " + tolerancia + ")");
     }
 
-    //Arthur - Parte 4: ordenação dos sites, empates e irrelevantes.
     public static void printRanking(Vector pesos) {
         List<Integer> relevantes = new ArrayList<>();
         List<Integer> irrelevantes = new ArrayList<>();
@@ -173,7 +163,6 @@ public class SearchRanking {
         while (inicio < relevantes.size()) {
             double pesoGrupo = pesos.get(relevantes.get(inicio));
             int fim = inicio + 1;
-            // Compara com o maior peso do grupo para não encadear diferenças pequenas.
             while (fim < relevantes.size() && pesoGrupo - pesos.get(relevantes.get(fim)) < TOL_EMPATE) {
                 fim++;
             }
@@ -193,7 +182,6 @@ public class SearchRanking {
         System.out.println("Irrelevantes para a busca: " + listaIrrelevantes);
     }
 
-    //Arthur - Parte 4: formatação dos números de site em português.
     private static String listarSites(List<Integer> sites) {
         StringBuilder lista = new StringBuilder();
         for (int i = 0; i < sites.size(); i++) {
@@ -205,7 +193,6 @@ public class SearchRanking {
         return lista.toString();
     }
 
-    //Arthur - Teste da Parte 4 com a matriz do Exemplo 3 da Seção 9.3.
     public static void arthurTeste() {
         double[][] exemplo = {
                 {0, 1, 0, 0, 1, 0, 0, 1, 0, 0},
