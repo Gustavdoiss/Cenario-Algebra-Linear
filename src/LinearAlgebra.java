@@ -2,7 +2,6 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class LinearAlgebra {
-    //Alisson
     public static Matrix transpose(Matrix a) {
         int rows = a.getRows();
         int cols = a.getCols();
@@ -16,7 +15,6 @@ public class LinearAlgebra {
         return new Matrix(cols, rows, res);
     }
 
-
     public static Matrix transpose(Vector a) {
         int dim = a.getDim();
         double[][] res = new double[1][dim];
@@ -26,7 +24,6 @@ public class LinearAlgebra {
         }
         return new Matrix(1, dim, res);
     }
-
 
     public static Matrix sum(Matrix a, Matrix b) {
         if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
@@ -59,8 +56,6 @@ public class LinearAlgebra {
         return new Vector(res, dim);
     }
 
-
-
     public static Matrix times(Matrix a, Matrix b) {
         if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
             throw new IllegalArgumentException("As matrizes devem ter as mesmas dimensões.");
@@ -78,8 +73,6 @@ public class LinearAlgebra {
         return new Matrix(rows, cols, res);
     }
 
-
-
     public static Vector times(Vector a, Vector b) {
         if (a.getDim() != b.getDim()) {
             throw new IllegalArgumentException("Os vetores devem ter a mesma dimensão.");
@@ -94,8 +87,6 @@ public class LinearAlgebra {
         return new Vector(res, dim);
     }
 
-
-
     public static Matrix times(double a, Matrix b) {
         int rows = b.getRows();
         int cols = b.getCols();
@@ -109,13 +100,9 @@ public class LinearAlgebra {
         return new Matrix(rows, cols, res);
     }
 
-
-
     public static Matrix times(Matrix a, double b) {
         return times(b, a);
     }
-
-
 
     public static Vector times(double a, Vector b) {
         int dim = b.getDim();
@@ -126,8 +113,6 @@ public class LinearAlgebra {
         }
         return new Vector(res, dim);
     }
-
-
 
     public static Vector times(Vector a, double b) {
         return times(b, a);
@@ -190,17 +175,15 @@ public class LinearAlgebra {
         }
     }
 
-    //parte Enzo
-
     public static Matrix dot(Matrix a, Matrix b) {
-        
+
         if (a.getCols() != b.getRows()) {
             throw new IllegalArgumentException("A quantidade de colunas da primeira matriz deve ser igual à quantidade de linhas da segunda matriz.");
         }
 
         int rows = a.getRows();
-        int cols = b.getCols();        
-     
+        int cols = b.getCols();
+
         double[][] resultElements = new double[rows][cols];
         for (int i = 1; i <= rows; i++) {
             for (int j = 1; j <= cols; j++) {
@@ -209,8 +192,8 @@ public class LinearAlgebra {
 
                     sum += a.get(i, k) * b.get(k, j);
                 }
-               
-                resultElements[i-1][j-1] = sum; 
+
+                resultElements[i-1][j-1] = sum;
             }
         }
 
@@ -220,7 +203,7 @@ public class LinearAlgebra {
     public static Matrix gauss(Matrix a) {
         int rows = a.getRows();
         int cols = a.getCols();
-        
+
         double[][] copyElements = new double[rows][cols];
         for (int i = 1; i <= rows; i++) {
             for (int j = 1; j <= cols; j++) {
@@ -230,7 +213,7 @@ public class LinearAlgebra {
         Matrix res = new Matrix(rows, cols, copyElements);
 
         for (int k = 1; k <= Math.min(rows, cols); k++) {
-            
+
             int maxRow = k;
             double maxVal = Math.abs(res.get(k, k));
             for (int i = k + 1; i <= rows; i++) {
@@ -239,7 +222,7 @@ public class LinearAlgebra {
                     maxRow = i;
                 }
             }
-            
+
             if (maxRow != k) {
                 for (int j = 1; j <= cols; j++) {
                     double temp = res.get(k, j);
@@ -391,10 +374,6 @@ public class LinearAlgebra {
         }
     }
 
-    //Gustavo - Parte 3: método das potências
-    // Normaliza v0 e repete v <- normalize(m·v) até a maior diferença entre duas
-    // iterações seguidas ficar abaixo de tol, ou até completar maxIter iterações.
-    // Devolve TODAS as iterações: índice 0 = v0 normalizado, índice k = v_k.
     public static List<Vector> powerMethod(Matrix m, Vector v0, double tol, int maxIter) {
         if (m.getRows() != m.getCols()) {
             throw new IllegalArgumentException("O método das potências exige uma matriz quadrada.");
@@ -414,14 +393,13 @@ public class LinearAlgebra {
             Vector novo = normalize(dot(m, v));
             iteracoes.add(novo);
             if (maxDifference(novo, v) < tol) {
-                break; // estabilizou
+                break;
             }
             v = novo;
         }
         return iteracoes;
     }
 
-    //Enzo
     public static double norm(Vector v) {
         if (v == null) {
             throw new IllegalArgumentException("O vetor não pode ser nulo.");
@@ -524,7 +502,6 @@ public class LinearAlgebra {
         }
     }
 
-    // Parte 2: operações entre matriz e vetor (dot, colSums, rowSums)
     public static Vector dot(Matrix a, Vector v) {
         if (a.getCols() != v.getDim())
             throw new IllegalArgumentException("Dimensões incompatíveis: " + a.getCols()
