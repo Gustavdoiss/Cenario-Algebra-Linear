@@ -524,29 +524,40 @@ public class LinearAlgebra {
         }
     }
 
-    // ===================================================================
-    // TODO: provisório, substituir pela parte 2.
-    // Estes métodos existem só para a parte 3 compilar enquanto a parte 2
-    // não entra na master. Ao fazer o merge com ela, APAGAR este bloco e
-    // manter a versão dos colegas.
-    // ===================================================================
-
-    // TODO: provisório, substituir pela parte 2
+    // Parte 2: operações entre matriz e vetor (dot, colSums, rowSums)
     public static Vector dot(Matrix a, Vector v) {
-        if (a.getCols() != v.getDim()) throw new IllegalArgumentException("Colunas da matriz diferentes da dimensão do vetor.");
-        double[] res = new double[a.getRows()];
-        for (int i = 1; i <= a.getRows(); i++) {
-            for (int j = 1; j <= a.getCols(); j++) res[i - 1] += a.get(i, j) * v.get(j);
+        if (a.getCols() != v.getDim())
+            throw new IllegalArgumentException("Dimensões incompatíveis: " + a.getCols()
+                    + " colunas e vetor de dimensão " + v.getDim());
+        int linhas = a.getRows();
+        double[] res = new double[linhas];
+        for (int i = 1; i <= linhas; i++) {
+            double soma = 0;
+            for (int j = 1; j <= a.getCols(); j++) soma += a.get(i, j) * v.get(j);
+            res[i - 1] = soma;
         }
-        return new Vector(res, a.getRows());
+        return new Vector(res, linhas);
     }
 
-    // TODO: provisório, substituir pela parte 2
     public static Vector colSums(Matrix a) {
-        double[] res = new double[a.getCols()];
-        for (int j = 1; j <= a.getCols(); j++) {
-            for (int i = 1; i <= a.getRows(); i++) res[j - 1] += a.get(i, j);
+        int colunas = a.getCols();
+        double[] res = new double[colunas];
+        for (int j = 1; j <= colunas; j++) {
+            double soma = 0;
+            for (int i = 1; i <= a.getRows(); i++) soma += a.get(i, j);
+            res[j - 1] = soma;
         }
-        return new Vector(res, a.getCols());
+        return new Vector(res, colunas);
+    }
+
+    public static Vector rowSums(Matrix a) {
+        int linhas = a.getRows();
+        double[] res = new double[linhas];
+        for (int i = 1; i <= linhas; i++) {
+            double soma = 0;
+            for (int j = 1; j <= a.getCols(); j++) soma += a.get(i, j);
+            res[i - 1] = soma;
+        }
+        return new Vector(res, linhas);
     }
 }
