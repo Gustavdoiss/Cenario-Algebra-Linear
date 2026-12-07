@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testador | Ordenamento por centros e autoridades</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#testador" aria-label="Início">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="19" r="3.5"/>
+      <line x1="6.5" y1="8" x2="10.3" y2="16"/><line x1="17.5" y1="8" x2="13.7" y2="16"/><line x1="7.5" y1="6" x2="16.5" y2="6"/>
+    </svg>
+    Centros e Autoridades
+  </a>
+  <nav aria-label="Seções">
+    <ul>
+      <li><a href="#testador" data-p="testador">Testador</a></li>
+      <li><a href="#passos" data-p="passos">Como funciona</a></li>
+    </ul>
+  </nav>
+  <span class="api" id="api-status" title="Status da API Spring Boot">API: verificando…</span>
+</header>
+
+<div class="aviso" id="aviso" hidden></div>
+
+<main>
+  <section id="pg-testador" class="pagina" hidden>
+    <h1>Testador do procedimento de ordenamento (Seção 9.3)</h1>
+    <p class="intro">
+      Monte a matriz de adjacência clicando nas células (ou cole a matriz do professor) e o testador roda o
+      procedimento completo com o código Java do trabalho: validação, vetor autoridade inicial, iterações do
+      método das potências em AᵀA e o ranking final com empates e sites irrelevantes.
+    </p>
+
+    <div class="calculo">
+      <div class="manipulacao">
+        <h2>Exemplos do livro</h2>
+        <div class="chips" id="tr-exemplos"></div>
+        <p class="mini" id="tr-exemplo-desc"></p>
+
+        <h2>Número de sites</h2>
+        <div class="tamanho">
+          <button type="button" id="tr-menos" aria-label="Diminuir">−</button>
+          <input type="number" id="tr-n" min="1" max="15" value="4" aria-label="Número de sites">
+          <button type="button" id="tr-mais" aria-label="Aumentar">+</button>
+        </div>
+
+        <h2>Matriz de adjacência A</h2>
+        <div class="editor" id="tr-editor"></div>
+        <p class="dica">linha = site que aponta · coluna = site apontado · tracejado = diagonal</p>
+        <div class="chips" style="margin-top:8px">
+          <button type="button" id="tr-limpar">Limpar</button>
+          <button type="button" id="tr-aleatoria">Aleatória</button>
+          <button type="button" id="tr-copiar">Copiar texto</button>
+        </div>
+
+        <h2>Colar matriz</h2>
+        <textarea id="tr-texto" spellcheck="false" placeholder="4&#10;0 0 1 1&#10;1 0 0 0&#10;1 0 0 1&#10;1 1 1 0" aria-label="Matriz em texto"></textarea>
+        <div class="chips" style="margin-top:8px">
+          <button type="button" id="tr-ler">Ler matriz</button>
+        </div>
+        <p class="mini" id="tr-texto-msg">O número n na primeira linha é opcional.</p>
+      </div>
+
+      <aside class="visualizacao">
+        <div class="cena" id="tr-cena" aria-label="Grafo dos sites e links"></div>
+        <div class="controles">
+          <label class="f"><span id="tr-k-label">Iteração k = 0</span>
+            <input type="range" id="tr-k" min="0" max="0" step="1" value="0" aria-label="Iteração mostrada no grafo">
+          </label>
+          <div class="chips">
+            <button type="button" id="tr-animar">▶ Animar iterações</button>
+            <button type="button" id="tr-final">Ir para o final</button>
+          </div>
+        </div>
+        <p class="legenda">
+          tamanho do círculo = peso de autoridade em a<sub>k</sub> · contorno amarelo = 1º lugar · cinza = irrelevante ·
+          passe o mouse num site: <span class="cor" style="background:#f87171"></span>links que ele faz (centro)
+          <span class="cor" style="background:#4ade80"></span>links que recebe (autoridade)
+        </p>
+      </aside>
+    </div>
+
+    <div class="resposta">
+      <div class="resultado" id="tr-resultado" aria-live="polite"></div>
+      <div class="explicacao" id="tr-iteracoes"></div>
+    </div>
+
+    <div class="console">
+      <h3>Saída do programa Java (<code>Main</code>)</h3>
+      <p class="mini" style="margin:0 0 8px">É exatamente o que aparece no terminal ao rodar <code>java -cp out Main</code> com esta matriz.</p>
+      <pre id="tr-console">…</pre>
+    </div>
+  </section>
+
+  <section id="pg-passos" class="pagina" hidden>
+    <h1>Como funciona</h1>
+    <p class="intro">
+      O procedimento passo a passo, com o código Java que roda no testador (lido direto de <code>src/</code>).
+      Cada parte do trabalho entra numa etapa.
+    </p>
+
+    <div class="galeria">
+      <figure class="imagem" data-src="img/capa.png" data-titulo="Capa da apresentação ou logo do grupo"></figure>
+      <figure class="imagem" data-src="img/grupo.png" data-titulo="Integrantes do grupo"></figure>
+    </div>
+
+    <div id="ps-cartoes" class="codigos"></div>
+  </section>
+</main>
+
+<footer>
+  Front-end: HTML + CSS + JS (grafo em SVG, sem bibliotecas externas) ·
+  Cálculos: Spring Boot com as classes do trabalho (<code>Matrix</code>, <code>Vector</code>,
+  <code>LinearAlgebra</code>, <code>SearchRanking</code>, <code>Main</code>).
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
