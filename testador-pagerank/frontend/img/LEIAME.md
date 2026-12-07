@@ -1,19 +1,16 @@
 # Imagens do testador
 
-Salve as imagens nesta pasta com exatamente estes nomes. Enquanto um arquivo não existir, a página mostra um quadro tracejado com o nome esperado no lugar dele.
+As ilustrações desta pasta aparecem na aba **Como funciona**. Todas foram desenhadas com os dados reais do trabalho: a matriz do Exemplo 1, as iterações e o ranking do Exemplo 3 e a saída do `Main`.
 
-| Arquivo | Onde aparece | Sugestão de conteúdo |
+| Arquivo | Onde aparece | Conteúdo |
 |---|---|---|
-| `capa.png` | Como funciona, topo | Capa da apresentação ou logo do grupo |
-| `grupo.png` | Como funciona, topo | Integrantes do grupo |
-| `matriz-adjacencia.png` | Etapa 1 | Grafo de links ao lado da matriz de adjacência |
-| `centros-autoridades.png` | Etapa 2 | Diferença entre centro (hub) e autoridade |
-| `normalizacao.png` | Etapa 3 | Um vetor antes e depois de normalizar |
-| `metodo-potencias.png` | Etapa 5 | Fórmula (7) do livro / método das potências |
-| `ranking-exemplo3.png` | Etapa 6 | Tabela ou ranking do Exemplo 3 no livro |
-| `terminal.png` | Etapa 7 | Print do programa rodando no terminal |
-| `parte-1.png` … `parte-5.png` | Apresentação, cartão de cada parte | Slide ou foto do integrante daquela parte |
+| `capa.png` | topo | Título do trabalho e a fórmula (7) |
+| `grupo.png` | topo | Divisão do trabalho entre as 5 partes e os métodos de cada uma |
+| `matriz-adjacencia.png` | Etapa 1 | Grafo do Exemplo 1 ao lado da matriz de adjacência, destacando a₁₃ = 1 |
+| `centros-autoridades.png` | Etapa 2 | Centro (faz muitos links) × autoridade (recebe muitos links) |
+| `normalizacao.png` | Etapa 3 | O vetor (4 ; 3) e a versão normalizada (0,8 ; 0,6) |
+| `metodo-potencias.png` | Etapa 5 | Os pesos de cada site do Exemplo 3 estabilizando de a₀ até a₁₄ |
+| `ranking-exemplo3.png` | Etapa 6 | Ranking final do Exemplo 3 com empate e irrelevantes |
+| `terminal.png` | Etapa 7 | Saída do `java -cp out Main exemplos/exemplo3.txt` |
 
-Formatos aceitos pelo navegador: `.png`. Para usar outro formato (`.jpg`, `.svg`), troque a extensão em `frontend/index.html` (capa e grupo) em `frontend/js/passos.js` (etapas) ou em `frontend/js/apresentacao.js` (partes).
-
-Depois de adicionar ou trocar uma imagem, rode `mvn compile` (ou reinicie o `mvn spring-boot:run`) para o Spring copiar os arquivos.
+Para trocar uma imagem, salve a nova com o mesmo nome e rode `mvn compile` (ou reinicie o `mvn spring-boot:run`) para o Spring copiar os arquivos. Para usar outro formato (`.jpg`, `.svg`), troque a extensão em `frontend/index.html` (capa e grupo) ou em `frontend/js/passos.js` (etapas).
